@@ -24,33 +24,7 @@ O projeto foi concebido para materializar na prática os pilares essenciais da d
 
 ## 2. Arquitetura do Sistema
 
-A arquitetura adota topologia em estrela hierárquica e desacoplada:
-
-```text
-                  ┌────────────────────────┐
-                  │      Cliente CLI       │
-                  └───────────┬────────────┘
-                              │
-                    (SUBMIT_JOB / TCP 5050)
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │    Servidor Master     │
-                  │   (Coordenador Central)│
-                  │  - Fila de Tarefas     │
-                  │  - Monitor de Falhas   │
-                  │  - Despachante Dinâmico│
-                  └─────┬───────┬───────┬──┘
-                        │       │       │
-        ┌───────────────┘       │       └───────────────┐
-  (TASK_ASSIGN / TCP)    (TASK_ASSIGN / TCP)    (TASK_ASSIGN / TCP)
-        │                       │                       │
-        ▼                       ▼                       ▼
-┌───────────────┐       ┌───────────────┐       ┌───────────────┐
-│   Worker 1    │       │   Worker 2    │       │   Worker N    │
-│  (Hash Engine)│       │  (Hash Engine)│       │  (Hash Engine)│
-└───────────────┘       └───────────────┘       └───────────────┘
-```
+![Arquitetura Master-Worker do Distributed Hash Cracker](docs/arquitetura.png)
 
 ### Componentes e Responsabilidades:
 
