@@ -223,7 +223,7 @@ _Observe no terminal do Master o log de alerta de falha, a recuperação da tare
 
 ## 7. Vídeo de Demonstração
 
-- **Link da Apresentação:** [Adicionar Link do Vídeo Aqui - YouTube / Google Drive]
+- **Link da Apresentação:** https://drive.google.com/file/d/1luZG0Dd-DBThJjsBKwDkgqzZnD42-j5U/view?usp=sharing
 - **Duração:** ~10 minutos
 - **Estrutura da Apresentação:**
   1. Apresentação da arquitetura e especificação do protocolo JSON/TCP;
